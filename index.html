@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f0e7">
+  <title>步律 BULÜ — 丹尼尔斯跑步公式 · 个性化训练计划</title>
+  <meta name="description" content="依据杰克·丹尼尔斯的跑步公式（VDOT 与 E/M/T/I/R 五种配速），根据你的目标、体能和时间，生成 8–24 周个性化跑步训练计划。">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="步律首页">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M3 25 12 5l3 1-9 20zM12 25 21 5l3 1-9 20zM21 25l9-20 3 1-9 20z"/>
+      </svg>
+      <span class="brand-text">步律</span>
+      <span class="brand-sub">BULÜ / RUNNING LAB</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="#method">方法</a>
+      <a href="#planner">制定计划</a>
+      <a href="#methodology">配速表</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="header-cta" href="#planner">开始制定 <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" id="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> JACK DANIELS' RUNNING FORMULA</p>
+        <h1>跑得更快，<br><span class="serif-accent">不靠运气。</span></h1>
+        <p class="lede">把丹尼尔斯的跑步公式，变成你这一季的训练计划。依据目标赛事、当前体能与可训练时间，安排每一周、每一跑。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#planner">生成我的计划 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#method">先看训练逻辑</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>5</dt><dd>种训练配速</dd></div>
+          <div><dt>8–24</dt><dd>周周期化安排</dd></div>
+          <div><dt>3–7</dt><dd>天 / 周灵活训练</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-label="VDOT 50 的五种训练配速示例">
+        <div class="visual-orbit orbit-one" aria-hidden="true"></div>
+        <div class="visual-orbit orbit-two" aria-hidden="true"></div>
+        <article class="pace-card">
+          <div class="pace-card-top">
+            <span class="micro-label">PACE LADDER / 示例</span>
+            <span class="vdot-chip">VDOT <strong>50</strong></span>
+          </div>
+          <div class="pace-feature">
+            <span class="pace-feature-label">T · 阈值配速</span>
+            <div class="pace-feature-value">4:15<span>/km</span></div>
+            <p>“舒服地困难” — 能说短句，但不想多说。</p>
+          </div>
+          <div class="pace-list">
+            <div class="pace-row" style="--zone:#6C8CFF">
+              <span class="zone-badge">E</span><span class="zone-name">轻松跑</span>
+              <span class="zone-range">4:54–5:53</span><span class="zone-bar"><i style="width:38%"></i></span>
+            </div>
+            <div class="pace-row" style="--zone:#2F9E7F">
+              <span class="zone-badge">M</span><span class="zone-name">马拉松配速</span>
+              <span class="zone-range">4:31</span><span class="zone-bar"><i style="width:56%"></i></span>
+            </div>
+            <div class="pace-row" style="--zone:#E7A33E">
+              <span class="zone-badge">T</span><span class="zone-name">阈值跑</span>
+              <span class="zone-range">4:15</span><span class="zone-bar"><i style="width:68%"></i></span>
+            </div>
+            <div class="pace-row" style="--zone:#E2603F">
+              <span class="zone-badge">I</span><span class="zone-name">间歇跑</span>
+              <span class="zone-range">3:54</span><span class="zone-bar"><i style="width:82%"></i></span>
+            </div>
+            <div class="pace-row" style="--zone:#A77BEA">
+              <span class="zone-badge">R</span><span class="zone-name">重复跑</span>
+              <span class="zone-range">3:39</span><span class="zone-bar"><i style="width:94%"></i></span>
+            </div>
+          </div>
+          <div class="pace-card-foot"><span>配速单位 · 分钟 / 公里</span><span class="mono">KILOMETER</span></div>
+        </article>
+        <div class="float-note note-a">
+          <span class="float-kicker">训练负荷</span>
+          <strong>80 / 20</strong>
+          <span>轻松跑占大头</span>
+        </div>
+        <div class="float-note note-b">
+          <span class="float-kicker">本周关键词</span>
+          <strong>阈值</strong>
+          <span>舒服地困难</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>EASY / 轻松跑</span><i></i><span>MARATHON / 马拉松配速</span><i></i><span>THRESHOLD / 阈值跑</span><i></i><span>INTERVAL / 间歇跑</span><i></i><span>REPETITION / 重复跑</span><i></i>
+        <span>EASY / 轻松跑</span><i></i><span>MARATHON / 马拉松配速</span><i></i><span>THRESHOLD / 阈值跑</span><i></i><span>INTERVAL / 间歇跑</span><i></i><span>REPETITION / 重复跑</span><i></i>
+      </div>
+    </div>
+
+    <section class="method section" id="method">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 01 / THE METHOD</p>
+        <h2>不是跑得越多越好，<br><span class="nowrap">而是每种跑，</span><span class="highlight nowrap">都有它的工作。</span></h2>
+        <p class="section-intro">丹尼尔斯公式的核心不是“堆里程”，而是用体能水平（VDOT）推导配速，再把不同强度的训练放进正确的周期里。</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card card-dark">
+          <div class="card-index">01</div>
+          <div class="vdot-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="51"/><circle class="ring-progress" cx="60" cy="60" r="51"/></svg>
+            <span>VDOT</span>
+          </div>
+          <h3>先知道你在哪</h3>
+          <p>用一场近期比赛的成绩，换算出你的 VDOT。它同时代表你的有氧能力、跑步经济性与比赛潜力。</p>
+          <span class="card-tag">体能画像</span>
+        </article>
+        <article class="method-card">
+          <div class="card-index">02</div>
+          <div class="zone-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>再知道每一种跑该多快</h3>
+          <p>E、M、T、I、R 五种配速，各自对应不同的生理刺激。轻松跑不应该是“慢一点的质量课”，间歇也不该变成比赛。</p>
+          <span class="card-tag">五种配速</span>
+        </article>
+        <article class="method-card">
+          <div class="card-index">03</div>
+          <div class="phase-viz" aria-hidden="true"><span style="--h:28%"></span><span style="--h:46%"></span><span style="--h:68%"></span><span style="--h:88%"></span><span style="--h:100%"></span><span style="--h:76%"></span><span style="--h:48%"></span><span style="--h:26%"></span></div>
+          <h3>最后把它放进日历</h3>
+          <p>基础、强化、赛前、减量——每个阶段只解决一个问题。每四周一次减量，让身体把训练变成能力。</p>
+          <span class="card-tag">周期化</span>
+        </article>
+      </div>
+
+      <blockquote class="method-quote">
+        <p>“Run the race you trained for.”</p>
+        <cite>— 训练不是考试，是把比赛日变成一次确认。</cite>
+      </blockquote>
+    </section>
+
+    <section class="planner section" id="planner">
+      <div class="section-head planner-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> 02 / BUILD YOUR PLAN</p>
+          <h2>三步，<span class="serif-accent">生成你的训练季。</span></h2>
+        </div>
+        <p class="section-intro">不需要注册。所有计算都在这台设备上完成。预计 2 分钟。</p>
+      </div>
+
+      <div class="planner-shell">
+        <div class="planner-main">
+          <div class="stepper" aria-label="计划制定进度">
+            <div class="step is-active" data-step-dot="1"><span>01</span><b>目标</b><i></i></div>
+            <div class="step" data-step-dot="2"><span>02</span><b>体能</b><i></i></div>
+            <div class="step" data-step-dot="3"><span>03</span><b>安排</b><i></i></div>
+          </div>
+
+          <form id="plan-form" novalidate>
+            <fieldset class="form-step is-active" data-step="1">
+              <legend class="sr-only">你的目标赛事</legend>
+              <div class="field-head">
+                <h3>你想为哪一场比赛训练？</h3>
+                <p>距离决定训练结构。目标时间可以之后再说。</p>
+              </div>
+
+              <div class="race-grid" role="radiogroup" aria-label="目标赛事距离">
+                <label class="race-option">
+                  <input type="radio" name="race" value="100">
+                  <span class="race-card"><b>100</b><em>米</em><small>起跑与速度</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="200">
+                  <span class="race-card"><b>200</b><em>米</em><small>速度耐力</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="400">
+                  <span class="race-card"><b>400</b><em>米</em><small>专项耐力</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="800">
+                  <span class="race-card"><b>800</b><em>米</em><small>速度与耐受</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="1500">
+                  <span class="race-card"><b>1500</b><em>米</em><small>速度与阈值</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="3K">
+                  <span class="race-card"><b>3000</b><em>米</em><small>阈值与速度</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="5K" checked>
+                  <span class="race-card"><b>5K</b><em>5 公里</em><small>速度与耐受</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="10K">
+                  <span class="race-card"><b>10K</b><em>10 公里</em><small>节奏与阈值</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="HM">
+                  <span class="race-card"><b>21.1</b><em>半程马拉松</em><small>耐力与配速</small></span>
+                </label>
+                <label class="race-option">
+                  <input type="radio" name="race" value="M">
+                  <span class="race-card"><b>42.2</b><em>全程马拉松</em><small>周期与补给</small></span>
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span class="field-label">计划长度 <em id="weeks-out">12 周</em></span>
+                  <input class="range" type="range" id="weeks" name="weeks" min="8" max="24" step="1" value="12">
+                  <span class="range-scale"><span>8 周</span><span>16 周</span><span>24 周</span></span>
+                </label>
+                <label class="field field-time">
+                  <span class="field-label"><span id="goal-label">目标完赛时间</span> <small>选填</small></span>
+                  <input type="text" id="goal-time" name="goal-time" inputmode="numeric" placeholder="例如 45:00 或 1:35:00" autocomplete="off">
+                  <span class="field-hint" id="goal-hint">用于比赛策略；训练配速按当前体能计算。</span>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <span></span>
+                <button class="btn btn-primary" type="button" data-next="2">下一步：体能 <span aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="2">
+              <legend class="sr-only">你的当前体能</legend>
+              <div class="field-head">
+                <h3>你现在能跑成什么样？</h3>
+                <p>用一场 8 周内的比赛最准确。没有比赛，就直接估一个 VDOT。</p>
+              </div>
+
+              <div class="sprint-panel is-hidden" id="sprint-panel">
+                <div class="field-row fitness-row">
+                  <label class="field">
+                    <span class="field-label"><span id="sprint-time-label">当前 100 米最好成绩</span> <small>选填</small></span>
+                    <input type="text" id="sprint-time" name="sprint-time" inputmode="decimal" placeholder="例如 12.80" autocomplete="off">
+                    <span class="field-hint">短跑/800 米按专项训练设计，不做 VDOT 换算；留空则只给通用课表。</span>
+                  </label>
+                  <div class="sprint-note">
+                    <span class="micro-label">TRACK MODE</span>
+                    <p>短距离计划以起跑、最大速度、速度耐力和专项耐力为核心，周负荷按高强度米数计算。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="体能输入方式">
+                <button type="button" class="mode-tab is-active" data-mode="race" role="tab" aria-selected="true">用比赛成绩</button>
+                <button type="button" class="mode-tab" data-mode="vdot" role="tab" aria-selected="false">直接输入 VDOT</button>
+              </div>
+
+              <div class="fitness-panel" data-panel="race">
+                <div class="field-row fitness-row">
+                  <label class="field">
+                    <span class="field-label">近期比赛距离</span>
+                    <select id="race-distance" name="race-distance">
+                      <option value="1mi">1 英里</option>
+                      <option value="1500">1500 米</option>
+                      <option value="3K">3000 米</option>
+                      <option value="5K" selected>5 公里</option>
+                      <option value="10K">10 公里</option>
+                      <option value="HM">半程马拉松</option>
+                      <option value="M">马拉松</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">完赛时间</span>
+                    <input type="text" id="race-time" name="race-time" inputmode="numeric" value="20:00" autocomplete="off" placeholder="20:00">
+                    <span class="field-hint">格式：分:秒，或 时:分:秒。</span>
+                  </label>
+                </div>
+                <div class="vdot-readout" aria-live="polite">
+                  <span class="micro-label">ESTIMATED VDOT</span>
+                  <strong id="vdot-value">49.8</strong>
+                  <span id="vdot-note">≈ 5K 20:00 的体能水平</span>
+                </div>
+              </div>
+
+              <div class="fitness-panel is-hidden" data-panel="vdot">
+                <label class="field">
+                  <span class="field-label">你的 VDOT <em id="vdot-slider-value">45</em></span>
+                  <input class="range" type="range" id="vdot-slider" min="20" max="85" step="0.5" value="45">
+                  <span class="range-scale"><span>20 · 入门</span><span>50 · 进阶</span><span>85 · 精英</span></span>
+                </label>
+                <p class="field-note">VDOT 不是最大摄氧量的直接测量值，而是由比赛表现反推的训练水平。不确定时，宁可选低一点。</p>
+              </div>
+
+              <div class="hr-panel" id="hr-panel">
+                <div class="hr-head">
+                  <label class="hr-toggle">
+                    <input type="checkbox" id="hr-enable">
+                    <span>用心率校准配速</span>
+                    <em>选填</em>
+                  </label>
+                  <span class="micro-label">HR CALIBRATION</span>
+                </div>
+                <p class="hr-intro">比赛成绩会受赛道、天气和当天状态影响。填写近期一次稳定跑的心率与配速，再结合年龄、静息心率，把 E/M/T/I 配速调得更贴近你的身体反应。没有心率设备时，近期心率与配速可以留空，配速仍按比赛成绩/VDOT；如果完全没有心率数据，直接关闭上方开关即可，不影响计划生成。</p>
+                <div class="hr-fields is-hidden" id="hr-fields">
+                  <div class="field-row three">
+                    <label class="field">
+                      <span class="field-label">年龄 <small>岁</small></span>
+                      <input type="number" id="hr-age" min="15" max="90" step="1" placeholder="例如 32" autocomplete="off">
+                    </label>
+                    <label class="field">
+                      <span class="field-label">静息心率 <small>bpm</small></span>
+                      <input type="number" id="hr-rest" min="30" max="100" step="1" placeholder="例如 55" autocomplete="off">
+                    </label>
+                    <label class="field">
+                      <span class="field-label">最大心率 <small>选填</small></span>
+                      <input type="number" id="hr-max" min="120" max="230" step="1" placeholder="自动估算" autocomplete="off">
+                    </label>
+                  </div>
+                  <div class="field-row">
+                    <label class="field">
+                      <span class="field-label">近期稳定跑平均心率 <small>选填 · bpm</small></span>
+                      <input type="number" id="hr-run-hr" min="90" max="210" step="1" placeholder="例如 150" autocomplete="off">
+                    </label>
+                    <label class="field">
+                      <span class="field-label">这次跑的平均配速 <small>选填 · /km</small></span>
+                      <input type="text" id="hr-run-pace" inputmode="numeric" placeholder="例如 6:00" autocomplete="off">
+                    </label>
+                  </div>
+                  <p class="field-note" id="hr-note">最大心率留空时按 Tanaka 公式估算（208 − 0.7 × 年龄）。近期心率与配速用于把心率区间映射到配速；两项都不填时，只估算心率区间，不改变配速。建议填最近 30–60 分钟、心率较稳定的轻松跑。</p>
+                </div>
+              </div>
+
+              <div class="field-row three">
+                <label class="field">
+                  <span class="field-label">每周训练天数</span>
+                  <select id="days" name="days">
+                    <option value="3">3 天</option>
+                    <option value="4" selected>4 天</option>
+                    <option value="5">5 天</option>
+                    <option value="6">6 天</option>
+                    <option value="7">7 天</option>
+                  </select>
+                </label>
+                <label class="field" id="current-km-field">
+                  <span class="field-label">当前周跑量 <small>公里</small></span>
+                  <input type="number" id="current-km" name="current-km" min="0" max="200" step="1" value="30">
+                </label>
+                <label class="field">
+                  <span class="field-label">开始日期</span>
+                  <input type="date" id="start-date" name="start-date">
+                </label>
+              </div>
+              <p class="field-note">跑量会从当前水平逐步增加，每四周安排一次减量。计划日从周一开始。</p>
+
+              <div class="form-actions">
+                <button class="btn btn-ghost" type="button" data-prev="1"><span aria-hidden="true">←</span> 上一步</button>
+                <button class="btn btn-primary" type="button" data-next="3">下一步：安排 <span aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="3">
+              <legend class="sr-only">确认安排</legend>
+              <div class="field-head">
+                <h3>最后，确认一下你的训练季。</h3>
+                <p>生成后可以随时回来修改。计划会按周展开，并支持导出 PDF 与日历文件。</p>
+              </div>
+
+              <div class="review-grid" id="review-grid"></div>
+
+              <label class="consent">
+                <input type="checkbox" id="consent" checked>
+                <span>我知道训练计划不能替代医疗建议；如有伤病或健康问题，会先咨询专业人士。</span>
+              </label>
+
+              <div class="form-actions">
+                <button class="btn btn-ghost" type="button" data-prev="2"><span aria-hidden="true">←</span> 上一步</button>
+                <button class="btn btn-primary btn-generate" type="submit" id="generate-btn">生成训练计划 <span aria-hidden="true">↗</span></button>
+              </div>
+              </fieldset>
+          </form>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <p class="save-note" id="save-note" hidden>计划和输入只保存在此浏览器，不会上传。下次打开会自动恢复。 <button type="button" id="clear-saved">清除本地记录</button></p>
+        </div>
+
+        <aside class="plan-preview" aria-label="实时训练画像">
+          <div class="preview-top">
+            <span class="micro-label">LIVE PROFILE</span>
+            <span class="preview-status"><i></i> 实时</span>
+          </div>
+          <div class="preview-vdot">
+            <span id="preview-vdot-label">VDOT</span>
+            <strong id="preview-vdot">49.8</strong>
+            <small id="preview-level">进阶跑者</small>
+          </div>
+          <div class="preview-race">
+            <span>目标赛事</span>
+            <strong id="preview-race">5K · 12 周</strong>
+            <small id="preview-predict">预测 20:00</small>
+          </div>
+          <div class="preview-paces" id="preview-paces"></div>
+          <div class="preview-volume">
+            <div class="preview-volume-head"><span>周跑量曲线</span><strong id="preview-volume-label">30 → 39 km</strong></div>
+            <div class="mini-bars" id="mini-bars" aria-hidden="true"></div>
+          </div>
+          <p class="preview-note" id="preview-note">训练配速会随体能输入实时更新。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results section" id="results" hidden aria-live="polite">
+      <div class="result-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> 03 / YOUR TRAINING SEASON</p>
+          <h2 id="result-title">你的训练计划</h2>
+          <p class="result-sub" id="result-sub"></p>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-ghost btn-small" id="print-btn" type="button" title="在打印窗口选择“另存为 PDF”">导出 PDF</button>
+          <button class="btn btn-ghost btn-small" id="ics-btn" type="button">导出日历</button>
+          <button class="btn btn-dark btn-small" id="restart-btn" type="button">重新制定</button>
+        </div>
+      </div>
+
+      <div class="summary-strip" id="summary-strip"></div>
+
+      <div class="result-grid">
+        <article class="panel vdot-panel">
+          <div class="panel-head"><span class="micro-label">FITNESS / 体能</span><span class="panel-index">A</span></div>
+          <div class="vdot-gauge" id="vdot-gauge"></div>
+          <div class="equiv-list" id="equiv-list"></div>
+        </article>
+        <article class="panel paces-panel">
+          <div class="panel-head"><span class="micro-label">TRAINING PACES / 训练配速</span><span class="panel-index">B</span></div>
+          <div class="pace-cards" id="pace-cards"></div>
+          <p class="pace-footnote" id="pace-footnote">E 为轻松跑区间；训练时以呼吸可控为准，配速只作为边界参考。</p>
+        </article>
+      </div>
+
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div><span class="micro-label">VOLUME / 周跑量</span><h3>训练负荷的呼吸感</h3></div>
+          <div class="chart-legend" id="chart-legend"></div>
+        </div>
+        <div class="chart-wrap" id="chart-wrap"></div>
+        <p class="chart-scroll-hint" id="chart-scroll-hint">左右滑动查看完整 12 周 →</p>
+        <p class="chart-note" id="chart-note">每根柱子是一周。颜色代表训练阶段；带斜线的柱子是减量周。赛前 2–3 周逐步收量，把状态留给比赛日。</p>
+      </article>
+
+      <div class="weeks-head">
+        <div><span class="micro-label">WEEK BY WEEK</span><h3>逐周训练安排</h3></div>
+        <div class="weeks-tools">
+          <button class="text-btn" id="expand-all" type="button">展开全部</button>
+          <button class="text-btn" id="collapse-all" type="button">收起全部</button>
+        </div>
+      </div>
+      <div class="weeks" id="week-list"></div>
+
+      <article class="panel race-panel" id="race-panel">
+        <div class="panel-head">
+          <div><span class="micro-label">RACE DAY / 比赛策略</span><h3>把比赛日跑成一次确认</h3></div>
+          <span class="race-badge" id="race-badge">5K</span>
+        </div>
+        <div class="race-grid-result">
+          <div class="race-plan">
+            <p class="race-plan-lead" id="race-plan-lead"></p>
+            <div class="split-table" id="split-table"></div>
+          </div>
+          <aside class="race-notes">
+            <h4>比赛日清单</h4>
+            <ul id="race-checklist"></ul>
+          </aside>
+        </div>
+      </article>
+
+      <article class="panel notes-panel">
+        <div class="panel-head"><span class="micro-label">COACH NOTES / 执行说明</span><span class="panel-index">C</span></div>
+        <div class="notes-grid" id="notes-grid"></div>
+      </article>
+    </section>
+
+    <section class="methodology section" id="methodology">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 04 / THE FORMULA</p>
+        <h2>一张表，<br>把体能翻译成<span class="nowrap">配速。</span></h2>
+      </div>
+      <div class="formula-grid">
+        <div class="formula-copy">
+          <p class="formula-lead">丹尼尔斯用两个方程描述跑步：跑得越快，耗氧越多；距离越长，能维持的强度越低。两者相交，就得到你的 VDOT。</p>
+          <div class="formula-block">
+            <span class="formula-label">跑步耗氧</span>
+            <code>VO₂ = −4.60 + 0.182258·v + 0.000104·v²</code>
+            <small>v = 米 / 分钟</small>
+          </div>
+          <div class="formula-block">
+            <span class="formula-label">可持续比例</span>
+            <code>%VO₂max = 0.8 + 0.1894393·e<sup>−0.012778t</sup> + 0.2989558·e<sup>−0.1932605t</sup></code>
+            <small>t = 比赛分钟数</small>
+          </div>
+          <p>把比赛成绩代入，就能反推出 VDOT；再用 VDOT 查表，得到 E/M/T/I/R 五种训练配速。这个网站把同样的计算做进了你的浏览器。100–800 米的短跑/中距离不套用 VDOT，而是按起跑、最大速度、速度耐力与专项耐力单独编排。</p>
+        </div>
+        <div class="formula-table-wrap">
+          <div class="formula-table" id="vdot-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section" id="faq">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 05 / QUESTIONS</p>
+        <h2>开始之前，<br>你可能会问。</h2>
+      </div>
+      <div class="faq-list" id="faq-list">
+        <details class="faq-item" open>
+          <summary>这个计划适合初学者吗？</summary>
+          <div><p>适合，但前提是已经能连续跑 20–30 分钟。计划最低从每周 3 天、约 9–15 公里开始。如果你是零基础，先用 4–6 周建立走跑习惯，再回来生成计划。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>为什么轻松跑要那么慢？</summary>
+          <div><p>轻松跑的任务是建立有氧基础、增加毛细血管和线粒体，同时不制造太多疲劳。丹尼尔斯的 E 配速范围从最大摄氧量的 59% 到 74%，心率通常在最大心率的 65%–78%。能完整说话，就是对的。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>错过了一周怎么办？</summary>
+          <div><p>不要补跑。直接从当前周继续，把错过的质量课视为没有发生。如果中断超过两周，把周跑量下调 20%–30%，再重新进入计划。训练是连续的函数，不是必须打卡的清单。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>目标时间填得比当前成绩快，会怎样？</summary>
+          <div><p>训练配速仍然按当前 VDOT 计算，这是丹尼尔斯的原则：用你现在的能力训练，而不是用你希望的能力。目标时间只用于比赛策略与可行性提示。过高的目标不会让计划更快，只会让执行更难。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>可以同时做力量训练吗？</summary>
+          <div><p>可以。每周 1–2 次、每次 20–30 分钟，放在轻松跑之后或单独一天，避免在质量课前一天做下肢大重量。核心、臀中肌、小腿和足底是跑者最值得投入的部位。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>计划里的配速是固定的吗？</summary>
+          <div><p>不是。天气、地形、睡眠和压力都会影响当天能承受的强度。配速是目标，不是命令。T 和 I 课如果心率异常高、动作变形，宁可减量或提前结束；轻松跑则应该随时可以再慢一点。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>心率校准会取代 Daniels 配速吗？</summary>
+          <div><p>不会。它仍然以比赛成绩或 VDOT 为基线，只用年龄、静息心率和一次稳定跑的心率—配速关系，把 E/M/T/I 调整到更贴近你身体反应的位置。R 配速和训练结构不变。心率是参考，呼吸和体感优先；如果有胸痛、眩晕或异常心悸，请立即停止并就医。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>下次打开还要重新填吗？</summary>
+          <div><p>不需要。计划和输入会自动保存在当前浏览器（localStorage），同一台设备、同一个浏览器再次打开会自动恢复。数据不会上传；在制定计划区域底部可以清除本地记录。换设备、换浏览器或清理浏览器数据后需要重新填写。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>怎么导出 PDF？</summary>
+          <div><p>生成计划后点右上角“导出 PDF”，在打印窗口的目标打印机里选择“另存为 PDF”，再保存即可。页面已经针对 A4 做了打印排版；手机浏览器如果没有打印入口，可以在桌面浏览器打开同一网址后导出。</p></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand footer-brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 25 12 5l3 1-9 20zM12 25 21 5l3 1-9 20zM21 25l9-20 3 1-9 20z"/></svg>
+        <span class="brand-text">步律</span>
+      </a>
+      <p>用丹尼尔斯跑步公式，<br>练得刚刚好。</p>
+    </div>
+    <div class="footer-grid">
+      <div><span class="micro-label">EXPLORE</span><a href="#method">训练方法</a><a href="#planner">制定计划</a><a href="#methodology">配速公式</a></div>
+      <div><span class="micro-label">PRINCIPLES</span><span>基于 Jack Daniels, PhD</span><span>VDOT · E/M/T/I/R</span><span>周期化 · 个体化</span></div>
+      <div><span class="micro-label">NOTE</span><p>本站为训练教育工具，不提供医疗诊断。开始新的训练计划前，请确认身体状况适合运动。</p></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> 步律 BULÜ</span><span>BUILT FOR THE LONG RUN</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vdot.js"></script>
+  <script src="assets/track.js"></script>
+  <script src="assets/plan.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
