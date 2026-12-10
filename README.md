@@ -2,6 +2,10 @@
 
 基于 **Jack Daniels' Running Formula（丹尼尔斯跑步公式）** 的静态训练计划生成器。输入目标赛事、当前体能、每周训练天数与跑量，浏览器本地生成 8–24 周的个性化计划、训练配速、比赛日策略，支持导出 PDF/日历，并自动在本机保存上一次的计划。覆盖 100 米到马拉松共 10 个目标距离。
 
+线上版本：**https://xyl216.github.io/bulu-running/**
+
+已接入 PWA：可“添加到主屏幕”作为独立 App 使用，首次加载后会缓存页面，之后断网也能打开。
+
 ## 使用
 
 直接用浏览器打开 `index.html` 即可，无需安装依赖或启动服务器。
@@ -12,6 +16,15 @@
 python -m http.server 8080
 # 打开 http://127.0.0.1:8080
 ```
+
+## 安装到手机（PWA）
+
+线上版本支持安装为桌面 App：
+
+- **Android / Chrome / Edge**：打开站点，点右下角“安装”，或浏览器菜单 →“安装应用”/“添加到主屏幕”。
+- **iPhone / iPad**：必须用 Safari 打开，点底部“分享”→“添加到主屏幕”。
+- 安装后从桌面图标启动，全屏运行；首次加载完成后可离线打开。
+- Service Worker 只在 HTTPS 或 localhost 下生效；直接双击 `index.html`（`file://`）时仍能正常使用，但不会注册离线缓存。
 
 ## 功能
 
@@ -26,6 +39,7 @@ python -m http.server 8080
   - 比赛日策略、分段配速与赛前清单
 - **导出**：一键“导出 PDF”（调用浏览器打印并另存为 PDF）、`.ics` 日历文件。
 - **本地保存**：自动把输入与最近一次生成的计划写入当前浏览器的 `localStorage`，下次打开自动恢复；不会上传，支持一键清除。
+- **PWA 安装**：独立图标、standalone 全屏、安装引导、Service Worker 离线缓存。
 - 所有计算均在浏览器本地完成。
 
 ## 算法说明
@@ -54,13 +68,16 @@ python -m http.server 8080
 
 ```text
 index.html              页面结构（首页 / 方法 / 制定计划 / 结果 / 配速表 / FAQ）
+manifest.webmanifest    PWA 名称、图标、启动方式
+sw.js                   Service Worker 离线缓存
 assets/
   base.css              设计变量、页面骨架、hero、响应式基础
-  components.css        表单、结果、图表、周卡片、打印样式
+  components.css        表单、结果、图表、周卡片、安装提示、打印样式
   vdot.js               Daniels 公式、VDOT 计算与心率校准
   plan.js               周期化训练计划生成（路跑/中长距离）
   track.js              短跑与 800 米专项计划生成
-  app.js                交互、向导、本地保存、渲染、ICS/PDF
+  app.js                交互、向导、本地保存、渲染、ICS/PDF、PWA 安装
+  icons/                桌面图标（SVG / PNG / maskable）
 README.md
 ```
 

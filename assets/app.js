@@ -1357,6 +1357,142 @@
     }, 2800);
   }
 
+  /* ---------- install to home screen ---------- */
+  var deferredInstall = null;
+  var INSTALL_DISMISS_KEY = 'bulu:install-dismissed';
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+  }
+
+  function isIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function installDismissed() {
+    try { return localStorage.getItem(INSTALL_DISMISS_KEY) === '1'; }
+    catch (error) { return false; }
+  }
+
+  function hideInstallBar() {
+    var bar = $('#install-bar');
+    if (bar) bar.hidden = true;
+    document.body.classList.remove('has-install-bar');
+  }
+
+  function showInstallBar(note) {
+    if (isStandalone() || installDismissed()) return;
+    if (window.matchMedia && !window.matchMedia('(max-width: 860px)').matches) return;
+    var bar = $('#install-bar');
+    if (!bar) return;
+    if (note) $('#install-bar-note').textContent = note;
+    bar.hidden = false;
+    document.body.classList.add('has-install-bar');
+  }
+
+  function installInstructions() {
+    if (isIOS()) {
+      return '<p>iPhone / iPad 需要通过 Safari 的分享菜单添加：</p>' +
+        '<ol class="install-steps">' +
+        '<li><b>1</b><span>用 Safari 打开本页，点击底部「分享」按钮。</span></li>' +
+        '<li><b>2</b><span>向上滑动，选择「添加到主屏幕」。</span></li>' +
+        '<li><b>3</b><span>确认名称「步律」，点击「添加」。</span></li>' +
+        '</ol>';
+    }
+    return '<p>在你的手机浏览器里，用菜单把它添加到桌面：</p>' +
+      '<ol class="install-steps">' +
+      '<li><b>1</b><span>点击浏览器右上角的「⋮」或菜单按钮。</span></li>' +
+      '<li><b>2</b><span>选择「安装应用」或「添加到主屏幕」。</span></li>' +
+      '<li><b>3</b><span>确认安装，桌面会出现「步律」图标。</span></li>' +
+      '</ol>';
+  }
+
+  function openInstallDialog() {
+    var dialog = $('#install-dialog');
+    if (!dialog) return;
+    $('#install-help-body').innerHTML = installInstructions();
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function promptInstall() {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') {
+          hideInstallBar();
+          showToast('正在安装到手机');
+        }
+        deferredInstall = null;
+      }).catch(function () { deferredInstall = null; });
+      return;
+    }
+    openInstallDialog();
+  }
+
+  function setupInstall() {
+    if (isStandalone()) {
+      var footerRow = $('.footer-install-row');
+      if (footerRow) footerRow.hidden = true;
+      return;
+    }
+
+    document.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      deferredInstall = event;
+      showInstallBar('离线也能打开，像 App 一样使用');
+    });
+
+    window.addEventListener('appinstalled', function () {
+      hideInstallBar();
+      var dialog = $('#install-dialog');
+      if (dialog && dialog.open) dialog.close();
+      showToast('已安装到手机');
+    });
+
+    var barBtn = $('#install-btn');
+    if (barBtn) barBtn.addEventListener('click', promptInstall);
+
+    var closeBtn = $('#install-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        hideInstallBar();
+        try { localStorage.setItem(INSTALL_DISMISS_KEY, '1'); } catch (error) { /* ignore */ }
+      });
+    }
+
+    var footerBtn = $('#footer-install');
+    if (footerBtn) footerBtn.addEventListener('click', promptInstall);
+
+    var dialog = $('#install-dialog');
+    if (dialog) {
+      var dialogClose = $('#install-dialog-close');
+      var dialogDone = $('#install-dialog-done');
+      if (dialogClose) dialogClose.addEventListener('click', function () { dialog.close(); });
+      if (dialogDone) dialogDone.addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+
+    if (isIOS()) {
+      window.setTimeout(function () { showInstallBar('iPhone 需通过分享菜单添加'); }, 1800);
+    } else {
+      window.setTimeout(function () { showInstallBar(); }, 2400);
+    }
+  }
+
+  function setupServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    var host = location.hostname;
+    var secure = location.protocol === 'https:' || host === 'localhost' || host === '127.0.0.1';
+    if (!secure) return;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* graceful fallback */ });
+    });
+  }
+
   function bindEvents() {
     $('#plan-form').addEventListener('input', scheduleSave);
     $('#plan-form').addEventListener('change', scheduleSave);
@@ -1529,6 +1665,8 @@
     setVdotNote('≈ 5 公里 20:00 的体能水平');
 
     bindEvents();
+    setupInstall();
+    setupServiceWorker();
     renderMethodology();
     var restored = restoreState();
     if (!restored) {

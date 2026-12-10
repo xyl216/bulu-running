@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f3f0e7">
+  <meta name="theme-color" content="#f2efe5">
   <title>步律 BULÜ — 丹尼尔斯跑步公式 · 个性化训练计划</title>
   <meta name="description" content="依据杰克·丹尼尔斯的跑步公式（VDOT 与 E/M/T/I/R 五种配速），根据你的目标、体能和时间，生成 8–24 周个性化跑步训练计划。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="步律">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/components.css">
 </head>
@@ -569,9 +576,30 @@
       <div><span class="micro-label">NOTE</span><p>本站为训练教育工具，不提供医疗诊断。开始新的训练计划前，请确认身体状况适合运动。</p></div>
     </div>
     <div class="footer-bottom"><span>© <span id="year">2026</span> 步律 BULÜ</span><span>BUILT FOR THE LONG RUN</span></div>
+    <div class="footer-install-row">
+      <button class="footer-install" id="footer-install" type="button">安装到手机 <span aria-hidden="true">↗</span></button>
+    </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="install-bar" id="install-bar" hidden>
+    <img class="install-icon" src="assets/icons/icon-192.png" width="44" height="44" alt="">
+    <div class="install-copy">
+      <strong>把步律装到桌面</strong>
+      <span id="install-bar-note">离线也能打开，像 App 一样使用</span>
+    </div>
+    <button class="install-action" id="install-btn" type="button">安装</button>
+    <button class="install-close" id="install-close" type="button" aria-label="关闭安装提示">×</button>
+  </div>
+
+  <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+    <button class="dialog-close" id="install-dialog-close" type="button" aria-label="关闭">×</button>
+    <p class="micro-label">INSTALL / 安装</p>
+    <h2 id="install-title">把步律装到手机</h2>
+    <div id="install-help-body"></div>
+    <button class="btn btn-primary install-done" id="install-dialog-done" type="button">知道了</button>
+  </dialog>
 
   <script src="assets/vdot.js"></script>
   <script src="assets/track.js"></script>
